@@ -1,0 +1,20 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> TWO CAREERS / ONE RECORD</div><h1>Champion <em>comparison.</em></h1><p>Compare title-fight appearances in this archive. Results are limited to the records currently present in the database.</p></div></section>
+<section class="section-pad"><div class="container">
+  <form class="compare-select-form" action="/compare" method="GET" data-api-compare>
+    <label><span>CHAMPION ONE</span><select name="a" required><option value="">Choose a champion</option><% champions.forEach(c => { %><option value="<%= c.slug %>" <%= selectedA === c.slug ? 'selected' : '' %>><%= c.name %> — <%= c.division %></option><% }) %></select></label>
+    <span class="compare-vs">VS</span>
+    <label><span>CHAMPION TWO</span><select name="b" required><option value="">Choose a champion</option><% champions.forEach(c => { %><option value="<%= c.slug %>" <%= selectedB === c.slug ? 'selected' : '' %>><%= c.name %> — <%= c.division %></option><% }) %></select></label>
+    <button class="button button-primary" type="submit">Compare records ↗</button>
+  </form>
+  <% if (selectedA && selectedB && !comparison) { %><div class="empty-state"><h2>Choose two different champion profiles.</h2><p>The same profile cannot be compared against itself.</p></div><% } %>
+  <% if (comparison) { %>
+    <div class="compare-grid">
+      <% [comparison.a, comparison.b].forEach((c) => { %>
+        <article class="compare-card"><div class="compare-photo"><img data-fighter-name="<%= c.name %>" <% if (c.photoUrl) { %>src="<%= c.photoUrl %>"<% } %> alt="<%= c.name %> portrait" referrerpolicy="no-referrer"><span><%= c.name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase() %></span></div><div class="eyebrow"><%= c.division %> · <%= c.country %></div><h2><%= c.name %></h2><div class="compare-metrics" data-champion-slug="<%= c.slug %>"><div><strong data-live-stat="reigns"><%= c.reignCount || c.reigns.length %></strong><span>REIGNS</span></div><div><strong data-live-stat="defenses"><%= c.titleDefenses === null || c.titleDefenses === undefined ? '—' : c.titleDefenses %></strong><span>DEFENSES / CURRENT REIGN</span></div><div><strong data-live-stat="wins"><%= c.careerTitleFightWinsAcrossDivisions.wins %></strong><span>RECORDED TITLE WINS</span></div><div><strong data-live-stat="titleBouts"><%= c.careerTitleFightWinsAcrossDivisions.titleBouts %></strong><span>RECORDED TITLE BOUTS</span></div><div><strong data-live-stat="losses"><%= c.careerTitleFightWinsAcrossDivisions.losses %></strong><span>RECORDED TITLE LOSSES</span></div><div><strong data-live-stat="draws"><%= c.careerTitleFightWinsAcrossDivisions.draws %></strong><span>TITLE DRAWS</span></div></div><p><%= c.bio %></p><a class="text-link" href="/champions/<%= c.slug %>">Open champion file →</a></article>
+      <% }) %>
+    </div>
+    <p class="data-note" data-api-compare-status role="status" aria-live="polite">These server-rendered comparison totals use the current archive. The page also refreshes the title-bout statistics from the public JSON API when JavaScript is available. An incomplete historical import can undercount appearances and wins.</p>
+  <% } else { %><div class="empty-state compact-empty"><span class="eyebrow">COMPARE THE LEGENDS</span><h2>Select two champion profiles.</h2><p>The comparison will use their recorded reigns and title-fight appearances.</p></div><% } %>
+</div></section>
+
+<script src="/js/compare-api.js" defer></script>

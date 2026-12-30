@@ -1,0 +1,37 @@
+<section class="page-hero page-hero-compact">
+  <div class="container">
+    <div class="eyebrow eyebrow-light">UNIT 7 / SOCKET.IO COMMUNITY</div>
+    <h1>UFC Fan <em>Community.</em></h1>
+    <p>Welcome, <strong><%= chatDisplayName %></strong>. Choose a room, share fight opinions and talk UFC with other members.</p>
+    <div class="community-hero-tags"><span>11 discussion rooms</span><span>Live messages</span><span>Active accounts only</span></div>
+  </div>
+</section>
+<section class="section-pad community-section">
+  <div class="container community-layout">
+    <aside class="community-rooms panel-card" aria-label="Community rooms">
+      <div class="community-rooms-heading"><div class="eyebrow">COMMUNITY ROOMS</div><small>Choose a discussion</small></div>
+      <% rooms.forEach((room, index) => { %>
+        <button type="button" class="community-room <%= index === 0 ? 'active' : '' %>" data-room="<%= room.id %>">
+          <strong><%= room.name %></strong><small><%= room.description %></small>
+        </button>
+      <% }) %>
+      <% if (chatRole === 'Administrator') { %><a class="community-admin-link" href="/chat">Open private Archive Lounge ↗</a><% } %>
+    </aside>
+    <div class="chat-panel panel-card">
+      <div class="chat-top">
+        <div><strong id="chat-room-title">GENERAL MMA</strong><small>Posting as <%= chatDisplayName %> · <%= chatRole %></small></div>
+        <span id="chat-status" class="chat-status">CONNECTING…</span>
+      </div>
+      <div class="chat-community-guideline"><strong>Keep it respectful.</strong> Discuss fights, fighters and the sport. Personal attacks and spam are not welcome.</div>
+      <div id="chat-messages" class="chat-messages" aria-live="polite"><p class="chat-empty">Connecting to the fan community…</p></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" maxlength="500" placeholder="Write a message to the fans…" autocomplete="off" required aria-label="Write a chat message">
+        <button class="button button-primary" type="submit">Send ↗</button>
+      </form>
+      <div class="chat-compose-footer"><span>Messages are saved to the UFC history database.</span><span><b id="chat-char-count">0</b>/500</span></div>
+      <p id="chat-error" class="form-error" role="alert" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/chat.js" defer></script>

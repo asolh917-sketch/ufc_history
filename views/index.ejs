@@ -1,0 +1,75 @@
+<section class="hero-section">
+  <div class="hero-grain"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> THE HISTORY OF THE GOLD</div>
+      <h1>Every era.<br><em>One</em> champion.</h1>
+      <p class="hero-lede">A record of the men who reached the summit — and the championship fights that defined their reigns.</p>
+      <div class="hero-actions"><a class="button button-primary" href="/champions">Explore champions <span>↗</span></a><a class="text-link text-link-light" href="/fights">Browse title fights <span>→</span></a></div>
+      <div class="hero-footnote">8 MEN'S DIVISIONS <span>·</span> INTERIM & UNDISPUTED <span>·</span> HISTORICAL ARCHIVE</div>
+    </div>
+    <div class="hero-visual" aria-label="Abstract championship belt artwork">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="belt-shadow"></div>
+      <div class="belt-art"><div class="belt-wing belt-wing-left"></div><div class="belt-wing belt-wing-right"></div><div class="belt-plate"><span class="plate-small">THE</span><strong>CHAMPION</strong><span class="plate-star">★</span><small>HISTORY / EST. 1997</small></div></div>
+      <div class="hero-stamp"><span>THE</span><strong>GOLD</strong><span>IS EARNED</span></div>
+      <div class="hero-coordinate">ARCHIVE 001 / UFC</div>
+    </div>
+  </div>
+  <div class="hero-bottom-rule"></div>
+</section>
+
+<section class="stats-strip">
+  <div class="container stats-grid">
+    <div><strong><%= stats.championCount %></strong><span>CHAMPION PROFILES</span></div>
+    <div><strong><%= stats.fightCount %></strong><span>TITLE-BOUT RECORDS</span></div>
+    <div><strong><%= stats.divisionCount %></strong><span>MEN'S DIVISIONS</span></div>
+    <div class="stats-note"><span class="small-dot"></span><span>DATA QUALITY<br><b><%= stats.verifiedFightCount %> VERIFIED / <%= stats.needsReviewCount %> REVIEW</b></span></div>
+  </div>
+</section>
+
+<section class="section-pad current-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> THE MEN'S DIVISIONS</div><h2>Who's holding <em>the gold?</em></h2></div>
+      <a class="text-link" href="/divisions">All divisions <span>→</span></a>
+    </div>
+    <div class="current-grid">
+      <% currentChampions.forEach(champion => { %>
+        <a class="current-card" href="/champions/<%= champion.slug %>">
+          <span class="current-division"><%= champion.division %></span>
+          <span class="current-monogram"><img <% if (champion.photoUrl) { %>src="<%= champion.photoUrl %>"<% } %> data-fighter-name="<%= champion.name %>" alt="Portrait of <%= champion.name %>" loading="lazy" referrerpolicy="no-referrer"><span><%= champion.name.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase() %></span></span>
+          <span class="current-name"><strong><%= champion.name %></strong><small><%= champion.country %></small></span>
+          <span class="current-arrow">↗</span>
+        </a>
+      <% }) %>
+    </div>
+    <p class="data-note">Current men’s titleholders snapshot checked on 22 December 2026. Completed interim and vacant-title bouts are recorded separately in the fight archive.</p>
+  </div>
+</section>
+
+<section class="section-pad archive-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> THE HISTORY MAKERS</div><h2>Champions <em>remembered.</em></h2></div>
+      <a class="text-link" href="/champions">View champion files <span>→</span></a>
+    </div>
+    <div class="champion-grid champion-grid-featured">
+      <% featured.forEach(champion => { %><%- include('partials/champion-card', { champion }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad latest-section">
+  <div class="container">
+    <div class="section-heading">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> THE RECORD OF THE NIGHT</div><h2>Championship <em>moments.</em></h2></div>
+      <a class="text-link" href="/fights">All title fights <span>→</span></a>
+    </div>
+    <div class="fight-list">
+      <% latestFights.forEach(fight => { %><%- include('partials/fight-row', { fight }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band"><div class="container cta-content"><div><div class="eyebrow eyebrow-light">THE ARCHIVE IS OPEN</div><h2>Go back to the <em>beginning.</em></h2></div><a class="button button-outline-light" href="/timeline">Explore the timeline <span>↗</span></a></div></section>

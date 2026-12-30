@@ -1,0 +1,12 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light">FAN COMMUNITY / ACCOUNT</div><h1>My <em>account.</em></h1><p>Update the name and email shown on your fan account.</p><div class="community-account-cta"><a class="button button-primary" href="/community">Open the fan community ↗</a></div></div></section>
+<section class="section-pad"><div class="container narrow-container">
+  <div class="panel-card account-summary"><p><strong>Username:</strong> @<%= fan.username %></p><p><strong>Member since:</strong> <%= new Date(fan.createdAt).toLocaleDateString() %></p><p><strong>Status:</strong> Active</p></div>
+  <form class="admin-form panel-card" action="/account" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="_method" value="PUT">
+    <label><span>DISPLAY NAME</span><input name="displayName" minlength="2" maxlength="50" value="<%= fan.displayName %>" required></label>
+    <label><span>EMAIL</span><input name="email" type="email" maxlength="254" value="<%= fan.email %>" required></label>
+    <button class="button button-primary" type="submit">Save account details ↗</button>
+  </form>
+  <form class="logout-form" action="/logout" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="button button-outline-dark" type="submit">Sign out</button></form>
+</div></section>

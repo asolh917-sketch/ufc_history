@@ -1,0 +1,37 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light">ADMIN / COMMUNITY MANAGEMENT</div><h1>Manage fan <em>accounts.</em></h1><p>Review registrations, edit fan details, ban accounts that break the rules, and deactivate or restore accounts.</p></div></section>
+<section class="section-pad"><div class="container">
+  <div class="stats-dashboard-grid admin-stats">
+    <article class="metric-card"><span>ACTIVE</span><strong><%= statusCounts.active %></strong></article>
+    <article class="metric-card"><span>BANNED</span><strong><%= statusCounts.banned %></strong></article>
+    <article class="metric-card"><span>DEACTIVATED</span><strong><%= statusCounts.deleted %></strong></article>
+  </div>
+  <form class="filter-bar" method="GET" action="/admin/users">
+    <label class="search-field"><span>SEARCH FANS</span><input name="q" type="search" placeholder="Username, display name or email" value="<%= filters.q %>"></label>
+    <label><span>STATUS</span><select name="status"><option value="all" <%= filters.status === 'all' ? 'selected' : '' %>>All accounts</option><option value="active" <%= filters.status === 'active' ? 'selected' : '' %>>Active</option><option value="banned" <%= filters.status === 'banned' ? 'selected' : '' %>>Banned</option><option value="deleted" <%= filters.status === 'deleted' ? 'selected' : '' %>>Deactivated</option></select></label>
+    <button class="button button-dark" type="submit">Filter</button>
+  </form>
+  <% if (!fans.length) { %><div class="panel-card"><p>No fan accounts match these filters yet. Fans can register through <code>/register</code>.</p></div><% } else { %>
+  <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Fan</th><th>Email</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead><tbody>
+    <% fans.forEach(fan => { %><tr>
+      <td><strong><%= fan.displayName %></strong><small>@<%= fan.username %></small></td>
+      <td><%= fan.email %></td>
+      <td><strong><%= fan.status %></strong><% if (fan.banReason) { %><small>Reason: <%= fan.banReason %></small><% } %></td>
+      <td><%= new Date(fan.createdAt).toLocaleDateString() %></td>
+      <td class="user-actions">
+        <a href="/admin/users/<%= fan._id %>/edit">Edit</a>
+        <% if (fan.status === 'active') { %>
+          <form class="inline-form" action="/admin/users/<%= fan._id %>/ban" method="POST" onsubmit="return confirm('Ban this fan account? The fan will not be able to sign in.')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input class="ban-reason-input" name="banReason" maxlength="500" placeholder="Reason (optional)" aria-label="Ban reason"><button type="submit">Ban</button></form>
+        <% } else if (fan.status === 'banned') { %>
+          <form class="inline-form" action="/admin/users/<%= fan._id %>/unban" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit">Unban</button></form>
+        <% } %>
+        <% if (fan.status !== 'deleted') { %>
+          <form class="inline-form" action="/admin/users/<%= fan._id %>/delete" method="POST" onsubmit="return confirm('Deactivate this fan account? Its record will be retained.')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit">Delete</button></form>
+        <% } else { %>
+          <form class="inline-form" action="/admin/users/<%= fan._id %>/restore" method="POST"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit">Restore</button></form>
+        <% } %>
+      </td>
+    </tr><% }) %>
+  </tbody></table></div>
+  <% } %>
+  <p class="data-note">The list is limited to the 300 most recently created accounts. Delete is a soft delete: it disables sign-in but preserves the record. Ban is reversible using Unban.</p>
+</div></section>

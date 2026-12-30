@@ -1,0 +1,8 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light">ADMINISTRATORS / PRIVATE SOCKET.IO ROOM</div><h1>Archive <em>lounge.</em></h1><p>Private real-time discussion for archive administrators. Fan community messages are kept in separate rooms.</p></div></section>
+<section class="section-pad"><div class="container narrow-container"><div class="chat-panel panel-card archive-lounge-panel">
+  <div class="chat-top"><div><strong>THE ARCHIVE LOUNGE</strong><small>Posting as <%= chatDisplayName %> · Administrator</small></div><span id="archive-chat-status" class="chat-status">CONNECTING…</span></div>
+  <div id="archive-chat-messages" class="chat-messages" aria-live="polite"><p class="chat-empty">Connecting to the private lounge…</p></div>
+  <form id="archive-chat-form" class="chat-form"><input id="archive-chat-input" maxlength="500" placeholder="Write to the archive team…" autocomplete="off" required><button class="button button-primary" type="submit">Send ↗</button></form>
+  <p id="archive-chat-error" class="form-error" role="alert"></p>
+</div></div></section>
+<script src="/socket.io/socket.io.js"></script><script src="/js/archive-chat.js" defer></script>

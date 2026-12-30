@@ -1,0 +1,13 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> WHEN THE BELT WAS ON THE LINE</div><h1>Title <em>fights.</em></h1><p>Championship bouts only — undisputed, interim and vacant-title contests. No ordinary non-title fights.</p><div class="page-hero-count"><strong><%= fights.length %></strong><span>FIGHTS MATCHING YOUR FILTERS</span></div></div></section>
+<section class="section-pad"><div class="container">
+  <form class="filter-bar fight-filter" action="/fights" method="GET">
+    <label class="search-field"><span>SEARCH</span><input type="search" name="q" value="<%= filters.q %>" placeholder="Fighter or event"></label>
+    <label><span>DIVISION</span><select name="division"><option value="">All divisions</option><% divisions.forEach(d => { %><option value="<%= d.name %>" <%= filters.division === d.name ? 'selected' : '' %>><%= d.name %></option><% }) %></select></label>
+    <label><span>TITLE TYPE</span><select name="type"><option value="">All title types</option><option value="undisputed" <%= filters.titleType === 'undisputed' ? 'selected' : '' %>>Undisputed</option><option value="interim" <%= filters.titleType === 'interim' ? 'selected' : '' %>>Interim</option><option value="vacant" <%= filters.titleType === 'vacant' ? 'selected' : '' %>>Vacant</option></select></label>
+    <label><span>YEAR</span><select name="year"><option value="">All years</option><% years.forEach(year => { %><option value="<%= year %>" <%= String(filters.year) === String(year) ? 'selected' : '' %>><%= year %></option><% }) %></select></label>
+    <button class="button button-dark" type="submit">Filter <span>→</span></button>
+  </form>
+  <div class="list-heading"><span>DATE / EVENT</span><span>RESULT</span><span>DIVISION / METHOD</span><span>TYPE</span></div>
+  <% if (fights.length) { %><div class="fight-list"><% fights.forEach(fight => { %><%- include('../partials/fight-row', { fight }) %><% }) %></div><% } else { %><div class="empty-state"><span class="eyebrow">NO FIGHTS FOUND</span><h2>Nothing matched those filters.</h2><a class="button button-dark" href="/fights">Clear filters</a></div><% } %>
+  <p class="data-note">Archive snapshot: 22 December 2026. The import tool can expand coverage from historical title records and UFCStats. Individual bouts retain a data-status label until method, round, time and source are checked.</p>
+</div></section>

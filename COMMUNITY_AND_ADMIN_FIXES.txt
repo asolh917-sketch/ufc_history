@@ -1,0 +1,15 @@
+UFC TITLE ARCHIVE — COMMUNITY + ADMIN REPAIR
+
+Apply this update by extracting the ZIP into the existing ufc_history project root and allowing the listed files to overwrite/merge. Do NOT replace .env, node_modules, package-lock.json, data/, or scripts/seed.js.
+
+New routes:
+- /community : signed-in active fans and administrators; 11 persistent chat rooms.
+- /chat : private administrator-only Archive Lounge.
+- /admin/users/:id/edit : edit fan (the bare /admin/users/:id path redirects here).
+- POST /admin/users/:id/delete : reversible deactivate.
+- POST /admin/champions/:id/delete and /admin/fights/:id/delete : archive records.
+- GET /admin/champions/:id and /admin/fights/:id redirect to their edit pages.
+
+The update keeps the same MongoDB database setting. It does not seed, delete, or replace UFC history data. Community messages use the existing MongoDB Message collection with room, sender, role, and content fields.
+
+After extracting: stop the server, run npm run check, npm test, then npm run dev. Test with one fan and one admin browser session.

@@ -1,0 +1,7 @@
+<% if (flashMessages && (flashMessages.success.length || flashMessages.error.length || flashMessages.info.length)) { %>
+  <div class="flash-container container" aria-live="polite">
+    <% flashMessages.success.forEach(message => { %><div class="flash-message flash-success"><%= message %></div><% }) %>
+    <% flashMessages.error.forEach(message => { %><div class="flash-message flash-error"><%= message %></div><% }) %>
+    <% flashMessages.info.forEach(message => { %><div class="flash-message"><%= message %></div><% }) %>
+  </div>
+<% } %>

@@ -1,0 +1,30 @@
+FAN ACCOUNTS UPDATE
+
+What this update adds:
+- Fan self-registration at /register
+- Fan sign-in at /login
+- Fan profile editing at /account
+- Administrator-only fan management at /admin/users
+- Administrator can edit fan display name/email, ban/unban, deactivate, and restore fan accounts
+- Separate Admin and User MongoDB models and separate Passport strategy names
+
+How to install:
+1. Stop the running UFC website with Ctrl+C in the terminal.
+2. Extract this update ZIP directly into the existing project root folder (the folder that contains package.json).
+3. Allow Windows to merge folders and overwrite only the files included in this patch.
+4. Do not delete or replace .env, .env.example, package.json, package-lock.json, node_modules, data/, or your locally corrected scripts/seed.js.
+5. In the VS Code CMD terminal run: npm run check
+6. If the check passes, run: npm run dev
+7. Open http://localhost:3000/register and create a test fan account.
+8. Sign in with the existing administrator account at /admin/login and open /admin/users.
+
+Fan account actions:
+- Edit: changes the fan's display name and email.
+- Ban: sets status to banned; banned fans cannot sign in. Use Unban to restore access.
+- Delete: a soft deletion that deactivates sign-in but preserves the MongoDB record. Use Restore to reactivate it.
+
+Important:
+- This update does not change UFC champion/fight data or the .env file.
+- Fan accounts are separate from administrator accounts and cannot access /admin.
+- The existing Archive Lounge remains administrator-only in this update. Fan access and multi-room chat are a separate next change.
+- Email confirmation and password reset flows are not included in this stage.

@@ -1,0 +1,11 @@
+<% const hasWinner = Boolean(fight.winner); const firstFighter = hasWinner && fight.winner === fight.fighterB ? fight.fighterB : fight.fighterA; const secondFighter = firstFighter === fight.fighterA ? fight.fighterB : fight.fighterA; const firstLabel = fight.outcome === 'draw' ? 'DRAW' : fight.outcome === 'no-contest' ? 'NO CONTEST' : hasWinner ? 'WINNER' : 'BOUT'; %>
+<a class="fight-row" href="/fights/<%= fight.slug %>">
+  <div class="fight-date"><strong><%= new Date(fight.date).toLocaleDateString('en-US', { month: 'short', day: '2-digit' }) %></strong><span><%= new Date(fight.date).getFullYear() %></span></div>
+  <div class="fight-versus">
+    <div class="fight-person"><span class="fight-avatar-wrap"><img class="fight-avatar" data-fighter-name="<%= firstFighter %>" alt="Portrait of <%= firstFighter %>" loading="lazy" referrerpolicy="no-referrer"><span class="fight-avatar-initials"><%= firstFighter.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase() %></span></span><span class="fight-person-copy"><strong><%= firstFighter %></strong><small><%= firstLabel %></small></span></div>
+    <span class="versus">VS</span>
+    <div class="fight-person opponent-name"><span class="fight-avatar-wrap"><img class="fight-avatar" data-fighter-name="<%= secondFighter %>" alt="Portrait of <%= secondFighter %>" loading="lazy" referrerpolicy="no-referrer"><span class="fight-avatar-initials"><%= secondFighter.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase() %></span></span><span class="fight-person-copy"><strong><%= secondFighter %></strong><small><%= hasWinner ? (fight.outcome === 'win' || !fight.outcome ? 'OPPONENT' : fight.outcome.toUpperCase()) : 'OPPONENT' %></small></span></div>
+  </div>
+  <div class="fight-meta"><span><%= fight.division %></span><span><%= fight.method || 'Result details pending' %></span></div>
+  <div class="fight-labels"><span class="type-pill <%= fight.titleType || 'unclassified' %>"><%= fight.titleType || 'unclassified' %> title</span><span class="row-arrow">↗</span></div>
+</a>

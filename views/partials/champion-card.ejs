@@ -1,0 +1,15 @@
+<a class="champion-card" href="/champions/<%= champion.slug %>">
+  <div class="fighter-art <%= champion.current ? 'fighter-art-current' : '' %>">
+    <img class="fighter-photo" <% if (champion.photoUrl) { %>src="<%= champion.photoUrl %>"<% } %> data-fighter-name="<%= champion.name %>" data-photo-source="<%= champion.photoUrl || '' %>" data-photo-credit="<%= champion.photoCredit || '' %>" alt="Portrait of <%= champion.name %>" loading="lazy" referrerpolicy="no-referrer">
+    <span class="fighter-monogram"><%= champion.name.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase() %></span>
+    <span class="fighter-division-code"><%= champion.division.split(' ').map(word => word[0]).join('') %></span>
+    <% if (champion.current) { %><span class="status-tag">CURRENT</span><% } %>
+    <span class="fighter-art-label">CHAMPION FILE</span>
+  </div>
+  <div class="champion-card-body">
+    <div class="eyebrow"><%= champion.division %> <span>·</span> <%= new Date(champion.titleWonDate).getFullYear() %></div>
+    <h3><%= champion.name %></h3>
+    <% if (champion.nickname) { %><p class="nickname">“<%= champion.nickname %>”</p><% } else { %><p class="nickname"><%= champion.country %></p><% } %>
+    <div class="card-foot"><span><%= champion.country %></span><span class="arrow-link">↗</span></div>
+  </div>
+</a>

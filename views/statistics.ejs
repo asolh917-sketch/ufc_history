@@ -1,0 +1,21 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> THE NUMBERS BEHIND THE LEGACY</div><h1>Archive <em>statistics.</em></h1><p>Explore championship-bout activity, title types, division coverage and the fighters with the most recorded title-fight wins.</p></div></section>
+<section class="section-pad"><div class="container">
+  <div class="stats-dashboard-grid">
+    <article class="metric-card"><span>CHAMPION PROFILES</span><strong><%= stats.championCount %></strong><small>Men's division-specific profiles</small></article>
+    <article class="metric-card"><span>TITLE-FIGHT RECORDS</span><strong><%= stats.fightCount %></strong><small>Imported and curated bouts</small></article>
+    <article class="metric-card"><span>VERIFIED DETAILS</span><strong><%= stats.verifiedFightCount %></strong><small>UFCStats detail pages parsed</small></article>
+    <article class="metric-card"><span>NEEDS REVIEW</span><strong><%= stats.needsReviewCount %></strong><small>Some result details still incomplete</small></article>
+  </div>
+  <div class="statistics-columns">
+    <section class="panel-card"><div class="section-heading"><div><div class="eyebrow">DIVISION BREAKDOWN</div><h2>Eight divisions.</h2></div></div>
+      <% stats.divisionData.forEach((division) => { const pct = stats.fightCount ? Math.round((division.fightCount / stats.fightCount) * 100) : 0; %>
+        <div class="bar-row"><div class="bar-row-label"><strong><%= division.name %></strong><span><%= division.fightCount %> bouts</span></div><div class="bar-track"><span style="width:<%= pct %>%"></span></div></div>
+      <% }) %>
+    </section>
+    <section class="panel-card"><div class="section-heading"><div><div class="eyebrow">MOST TITLE-FIGHT WINS</div><h2>Names on the record.</h2></div></div>
+      <% stats.topTitleFightWinners.forEach((fighter, index) => { %><div class="rank-row"><span class="rank-number"><%= String(index + 1).padStart(2, '0') %></span><strong><%= fighter.name %></strong><span><%= fighter.wins %> W</span><small><%= fighter.titleBouts %> bouts</small></div><% }) %>
+    </section>
+  </div>
+  <div class="panel-card archive-quality"><div><div class="eyebrow">DATA QUALITY</div><h2>Know what is confirmed.</h2><p>Historical table imports can identify a title bout and its date, but may not provide method, round, time or scorecards. Those fields remain explicitly marked as incomplete until they are matched to a reliable fight-detail source.</p></div><div class="quality-badges"><span class="quality-good"><%= stats.verifiedFightCount %> verified</span><span class="quality-pending"><%= stats.needsReviewCount %> needs review</span></div></div>
+  <p class="data-note">Snapshot: 22 December 2026. Counts change after you run the history importer or make approved edits in the admin control room.</p>
+</div></section>

@@ -1,0 +1,11 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light">ADMIN / FAN ACCOUNT</div><h1>Edit <em>fan.</em></h1><p>Change the fan's display name or email. The username is fixed to keep account references stable.</p></div></section>
+<section class="section-pad"><div class="container narrow-container">
+  <div class="panel-card account-summary"><p><strong>Username:</strong> @<%= fan.username %></p><p><strong>Status:</strong> <%= fan.status %></p><p><strong>Joined:</strong> <%= new Date(fan.createdAt).toLocaleDateString() %></p><% if (fan.banReason) { %><p><strong>Ban reason:</strong> <%= fan.banReason %></p><% } %></div>
+  <form class="admin-form panel-card" action="/admin/users/<%= fan._id %>/update" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label><span>DISPLAY NAME</span><input name="displayName" minlength="2" maxlength="50" value="<%= fan.displayName %>" required></label>
+    <label><span>EMAIL</span><input name="email" type="email" maxlength="254" value="<%= fan.email %>" required></label>
+    <button class="button button-primary" type="submit">Save changes ↗</button>
+    <a class="text-link" href="/admin/users">← Back to fan accounts</a>
+  </form>
+</div></section>

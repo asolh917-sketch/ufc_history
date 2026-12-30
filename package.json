@@ -1,0 +1,61 @@
+{
+  "name": "ufc-champions-history",
+  "version": "1.0.0",
+  "description": "A men's UFC championship history archive built with Node.js, Express, EJS, and MongoDB/Mongoose.",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "dev": "node --watch main.js",
+    "seed": "node scripts/seed.js",
+    "admin:create": "node scripts/createAdmin.js",
+    "archive:refresh": "node scripts/importArchive.js",
+    "archive:import": "node scripts/importArchive.js",
+    "archive:apply-manual": "node scripts/applySupplements.js",
+    "archive:import:wiki": "node scripts/importWikipediaHistory.js",
+    "archive:import:ufcstats": "node scripts/importUfcStatsTitleFights.js",
+    "profiles:refresh": "node scripts/importFighterProfiles.js",
+    "portraits:download": "node scripts/downloadPortraits.js",
+    "test": "mocha --timeout 30000",
+    "check": "node scripts/checkSyntax.js",
+    "lint": "eslint main.js router.js routes controllers models middleware config services scripts test public/js",
+    "archive:audit": "node scripts/verifyArchive.js",
+    "portraits:credits": "node scripts/verifyPortraitCredits.js"
+  },
+  "keywords": [
+    "ufc",
+    "mma",
+    "champions",
+    "history",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "UFC Champions History student project",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "express-ejs-layouts": "^2.5.1",
+    "mongoose": "^8.24.15",
+    "cheerio": "^1.0.0",
+    "connect-flash": "^0.1.1",
+    "cookie-parser": "^1.4.7",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.19.0",
+    "helmet": "^8.0.0",
+    "passport": "^0.7.0",
+    "passport-local-mongoose": "^8.0.0",
+    "socket.io": "^4.8.4",
+    "method-override": "^3.0.0",
+    "express-validator": "^7.2.1",
+    "connect-mongo": "^5.1.0",
+    "passport-local": "^1.0.0"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "chai-http": "^4.4.0",
+    "mocha": "^10.8.2",
+    "eslint": "^8.57.1"
+  }
+}

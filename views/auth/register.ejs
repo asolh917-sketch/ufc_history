@@ -1,0 +1,13 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light">FAN COMMUNITY / JOIN</div><h1>Create your <em>account.</em></h1><p>Join the Title Archive fan community. Your fan account is separate from administrator access.</p></div></section>
+<section class="section-pad"><div class="container narrow-container">
+  <form class="admin-form panel-card" action="/register" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label><span>USERNAME</span><input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required><small>3–24 letters, numbers or underscores. You cannot use an administrator account here.</small></label>
+    <label><span>DISPLAY NAME</span><input name="displayName" minlength="2" maxlength="50" autocomplete="name" required></label>
+    <label><span>EMAIL</span><input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+    <label><span>PASSWORD</span><input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required><small>Use at least 10 characters.</small></label>
+    <label><span>CONFIRM PASSWORD</span><input name="confirmPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+    <button class="button button-primary" type="submit">Create fan account ↗</button>
+    <p class="data-note">Already registered? <a href="/login">Sign in here</a>.</p>
+  </form>
+</div></section>

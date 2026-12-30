@@ -1,0 +1,10 @@
+<section class="page-hero page-hero-compact"><div class="container"><div class="eyebrow eyebrow-light">FAN COMMUNITY / SIGN IN</div><h1>Welcome <em>back.</em></h1><p>Sign in with your fan username and password. Administrator accounts use a separate sign-in page.</p></div></section>
+<section class="section-pad"><div class="container narrow-container">
+  <form class="admin-form panel-card" action="/login" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label><span>USERNAME</span><input name="username" autocomplete="username" required></label>
+    <label><span>PASSWORD</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="button button-primary" type="submit">Fan sign in ↗</button>
+    <p class="data-note">Need an account? <a href="/register">Create a fan account</a>. Administrator? <a href="/admin/login">Admin sign in</a>.</p>
+  </form>
+</div></section>

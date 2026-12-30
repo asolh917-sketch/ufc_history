@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A historical archive of men's UFC champions and championship title fights, including interim title bouts.">
+  <meta name="theme-color" content="#101113">
+  <title><%= typeof pageTitle !== 'undefined' && pageTitle ? `${pageTitle} | The Title Archive` : 'The Title Archive | UFC Champions History' %></title>
+  <link rel="stylesheet" href="/css/site.css">
+  <script defer src="/js/site.js"></script>
+  <script defer src="/js/portrait-loader.js"></script>
+  <% if (typeof currentAdmin !== 'undefined' && currentAdmin) { %><script src="/socket.io/socket.io.js"></script><script defer src="/js/chat-notifications.js"></script><% } %>
+</head>
+<body>
+  <div class="topline"><span>MEN'S CHAMPIONSHIP HISTORY</span><span>1997 — PRESENT <i class="live-dot"></i> ARCHIVE</span></div>
+  <%- include('partials/navigation') %>
+  <%- include('partials/flash') %>
+  <main id="main-content"><%- body %></main>
+  <%- include('partials/footer') %>
+</body>
+</html>

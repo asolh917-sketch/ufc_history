@@ -1,0 +1,32 @@
+THE TITLE ARCHIVE — START HERE
+
+PUBLIC WEBSITE (MongoDB not required)
+1. Extract this ZIP.
+2. Open the inner ufc_history folder in VS Code (the folder containing package.json and main.js).
+3. Open Terminal > New Terminal.
+4. Run: npm install
+5. Run: npm start
+6. Open: http://localhost:3000
+
+EXPAND THE ARCHIVE AND DOWNLOAD PORTRAITS (internet required)
+Run these from the same ufc_history terminal, preferably while the server is stopped:
+  npm run archive:refresh
+  npm run portraits:download
+  npm run archive:audit
+  npm run portraits:credits
+
+The importers are resumable. If a website blocks a request or changes its page layout, read the terminal output and repeat the refresh later. The audit report shows what is still partial, unclassified or missing. Do not treat every row as verified just because it was imported. Some champions may still use initials if no suitable reusable portrait is found.
+
+OPTIONAL DATABASE / ADMIN / PRIVATE LOUNGE
+1. Install and start MongoDB.
+2. Copy .env.example to .env. In Windows Command Prompt use: copy .env.example .env
+3. Set MONGODB_URI and unique long SESSION_SECRET, COOKIE_SECRET and API_TOKEN values in .env. Never share or upload .env.
+4. Run: npm run seed
+5. Run: npm run admin:create (create an admin username and password).
+6. Run: npm start, then visit http://localhost:3000/admin/login
+
+TEACHER'S PDF
+Read docs/TEACHER_STEP_BY_STEP.md and follow Stage 0 (Lessons 0–6), then Stages 1–8 (Lessons 7–37) in order. The files are already created; inspect them and complete the checkpoints. docs/TEACHER_ALIGNMENT.md maps each lesson to the project.
+
+DATA / LICENSING
+Read docs/DATA_AUDIT_2026.md, docs/DATA_SOURCES.md and docs/IMAGE_CREDITS.md. This is an educational archive, not an official UFC product. Historical discovery data may need manual verification. Portrait downloads retain source and licence information where available.
